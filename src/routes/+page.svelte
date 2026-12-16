@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import { formatCurrency, formatNumber } from '$lib/format';
 
 	let { data }: { data: PageData } = $props();
 
@@ -13,18 +14,6 @@
 		navigator.clipboard.writeText(CMD);
 		copied = true;
 		setTimeout(() => (copied = false), 2000);
-	}
-
-	function formatNumber(n: number): string {
-		if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-		if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-		return n.toLocaleString();
-	}
-
-	function formatCurrency(n: number): string {
-		if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
-		if (n >= 1_000) return `$${(n / 1_000).toFixed(1)}k`;
-		return `$${n.toFixed(0)}`;
 	}
 
 	function scoreColor(score: number): string {

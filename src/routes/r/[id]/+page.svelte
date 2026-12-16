@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import { formatNumber } from '$lib/format';
 
 	let { data }: { data: PageData } = $props();
 	const r = $derived(data.report);
@@ -8,12 +9,6 @@
 	let emailInput = $state('');
 	let emailStatus = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
 	let emailError = $state('');
-
-	function formatNumber(n: number): string {
-		if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-		if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-		return n.toLocaleString();
-	}
 
 	const CMD = 'curl -s https://wastage.expanse.sh/scan -o scan.sh && bash scan.sh';
 	const REPORT_URL = $derived(`https://wastage.expanse.sh/r/${r.id}`);
